@@ -10,6 +10,7 @@
   "Inherit Global": "继承全局设置",
   "System": "跟随系统",
   "Side Panel Preview": "侧边面板预览",
+  "Other Customizations": "其他自定义项",
   "Send after the current tool call.": "在当前工具调用结束后发送。",
   "Press Enter to send, Shift+Enter for a new line.": "按回车发送，按 Shift+回车换行。",
   "Press Cmd+Enter to send, Enter for a new line.": "按 Cmd+回车发送，按回车换行。",

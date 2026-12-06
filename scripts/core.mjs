@@ -471,6 +471,30 @@ export const RUNTIME_PATCHES = [
     find: 'F.createElement("span",{className:"text-secondary-foreground"},a.description)',
     replace: 'F.createElement("span",{className:"text-secondary-foreground"},__AGY_ZH_T__(a.description))'
   },
+  {
+    id: 'plugin-nav-text',
+    note: 'the label of the customizations entry in the plugin sidebar is display only',
+    find: 'text:"Customizations",href:C(B)',
+    replace: 'text:__AGY_ZH_T__("Customizations"),href:C(B)'
+  },
+  {
+    id: 'plugin-nav-tooltip',
+    note: 'the tooltip of the customizations entry in the plugin sidebar is display only',
+    find: 'tooltipText:"Customizations"',
+    replace: 'tooltipText:__AGY_ZH_T__("Customizations")'
+  },
+  {
+    id: 'plugin-nav-heading',
+    note: 'the heading of the customizations panel is display only',
+    find: 'a.length>0?"Other Customizations":"Customizations"',
+    replace: 'a.length>0?__AGY_ZH_T__("Other Customizations"):__AGY_ZH_T__("Customizations")'
+  },
+  {
+    id: 'customizations-page-title',
+    note: 'the page title of the customizations market is display only',
+    find: 'F.createElement("h1",{className:"text-xl font-medium text-foreground select-none sm:px-3 m-0"},"Customizations")',
+    replace: 'F.createElement("h1",{className:"text-xl font-medium text-foreground select-none sm:px-3 m-0"},__AGY_ZH_T__("Customizations"))'
+  },
 ];
 
 export function applyRuntimePatches(code) {
