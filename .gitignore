@@ -1,0 +1,6 @@
+node_modules/
+backups/
+extracted/
+work/
+*.log
+.DS_Store

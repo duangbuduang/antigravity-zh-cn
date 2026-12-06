@@ -1,0 +1,10 @@
+{
+  "name": "antigravity-zh-cn",
+  "displayName": "Antigravity 简体中文汉化",
+  "description": "为 Antigravity 桌面版提供简体中文界面补丁：翻译官方 Web UI 包与原生菜单，支持词条热更新与一键还原。",
+  "author": {
+    "name": "antigravity-zh-cn contributors"
+  },
+  "license": "MIT",
+  "logo": "assets/logo.svg"
+}

@@ -1,0 +1,22 @@
+{
+  "This Computer": "本机",
+  "No Project": "无项目",
+  "New Workspace": "新建工作区",
+  "Last Workspace": "上一个工作区",
+  "Ask anything, @ to mention": "询问任何问题，@ 提及",
+  "Message subagent, @ to mention": "向子智能体发消息，@ 提及",
+  ", / for actions": "，/ 执行操作",
+  "Hide snow": "隐藏雪花",
+  "Listening. Ask anything.": "正在聆听，请说话。",
+  "Hey ${0}, what should we build today?": "嗨 ${0}，今天想做点什么？",
+  "Hey there, what should we build today?": "你好，今天想做点什么？",
+  "Welcome back, ${0}. Where should we pick up?": "欢迎回来，${0}。我们从哪里开始？",
+  "Welcome back. Where should we pick up?": "欢迎回来。我们从哪里开始？",
+  "Good to see you, ${0}. What's next?": "很高兴见到你，${0}。接下来做什么？",
+  "Good to see you. What's next?": "很高兴见到你。接下来做什么？",
+  "Select Workspace": "选择工作区",
+  "Select Project": "选择项目",
+  "Switch to This Computer": "切换到本机",
+  "Connect to SSH Host…": "连接到 SSH 主机…",
+  "Stop SSH Server…": "停止 SSH 服务器…"
+}

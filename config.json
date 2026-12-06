@@ -1,0 +1,9 @@
+{
+  "appInstallPath": "%LOCALAPPDATA%\\Programs\\antigravity",
+  "stateDir": "%LOCALAPPDATA%\\AntigravityZh",
+  "backupDir": "backups",
+  "asarFile": "resources\\app.asar",
+  "locale": "zh-CN",
+  "sourceBundleName": "source",
+  "webBundleName": "webbundle"
+}

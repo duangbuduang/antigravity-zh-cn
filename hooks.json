@@ -1,0 +1,12 @@
+{
+  "antigravity-zh-cn-selfheal": {
+    "enabled": true,
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "node scripts\\selfheal.mjs",
+        "timeout": 120
+      }
+    ]
+  }
+}

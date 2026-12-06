@@ -1,0 +1,31 @@
+{
+  "name": "antigravity-zh-cn",
+  "version": "1.1.0",
+  "description": "Antigravity 桌面版简体中文汉化插件：官方 Web UI 包注入 + AST 级安全替换 + 结构级校验 + 词典热更新 + 一键还原",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "antigravity",
+    "localization",
+    "zh-cn",
+    "chinese",
+    "plugin",
+    "i18n"
+  ],
+  "scripts": {
+    "capture": "node scripts/capture.mjs",
+    "extract": "node scripts/extract.mjs",
+    "translate": "node scripts/translate.mjs",
+    "verify": "node scripts/verify.mjs",
+    "audit": "node scripts/audit.mjs",
+    "patch": "node scripts/patch-asar.mjs",
+    "install:app": "node scripts/install.mjs",
+    "install:plugin": "node scripts/install-plugin.mjs",
+    "status": "node scripts/status.mjs",
+    "restore": "node scripts/restore.mjs",
+    "selfheal": "node scripts/selfheal.mjs"
+  },
+  "devDependencies": {
+    "acorn": "^8.19.0"
+  }
+}

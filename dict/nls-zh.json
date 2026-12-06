@@ -1,0 +1,234 @@
+{
+  "vs/base/common/constants/appMetadata": {
+    "app.name": "Antigravity IDE",
+    "app.description": "Google Antigravity IDE - 体验即刻启航"
+  },
+  "vs/editor/contrib/antigravityEditorInfoWidget/browser/debug/antigravityDebugInfoWidget": {
+    "antigravity.toggleDebugInfoWidget": "切换调试信息小组件"
+  },
+  "vs/editor/contrib/gotoError/browser/gotoError": {
+    "antigravityExplainProblem.label": "解释并修复问题"
+  },
+  "vs/editor/contrib/hover/browser/markerHoverParticipant": {
+    "antigravity explain and fix problem": "解释并修复"
+  },
+  "vs/editor/contrib/inlineCompletions/browser/controller/inlineCompletionContextKeys": {
+    "antigravity.customCompletionShown": "当前是否显示了任何自定义 {0} 补全界面"
+  },
+  "vs/platform/antigravityAnalytics/common/antigravityAnalyticsAction": {
+    "sendAnalyticsAction": "发送分析数据",
+    "uploadErrorAction": "上传错误日志",
+    "logObservabilityDataAction": "记录可观测性数据"
+  },
+  "vs/platform/antigravityAuthNew/common/antigravityLoginWithRedirect": {
+    "loginWithRedirect": "重定向登录"
+  },
+  "vs/platform/jetskiAgentWindow/common/jetskiAgentMode.contribution": {
+    "jetskiConfiguration": "智能体窗口",
+    "antigravity.enableAgentMode": "启用后，启动时将打开一个专用的非代码编辑器窗口，用于体验 {0} 的智能体优先工作流。"
+  },
+  "vs/platform/jetskiAgentWindow/electron-browser/settingsDevtools": {
+    "toggleSettingsDevTools": "切换设置开发者工具",
+    "IDE": "{0}"
+  },
+  "vs/platform/jetskiAgentWindow/electron-main/showAboutDialog": {
+    "aboutDetail": "{0} 版本: {1}\nVSCode OSS 版本: {2}\n提交: {3}\n日期: {4}\nElectron: {5}\nChromium: {6}\nNode.js: {7}\nV8: {8}\n操作系统: {9}\n语言服务器 CL: {10}"
+  },
+  "vs/platform/jetskiWindow/electron-main/jetskiWindowService": {
+    "jetskiConfiguration": "Jetski",
+    "jetski.showHiddenWindowsAfterDelay": "10 秒后自动显示隐藏窗口"
+  },
+  "vs/platform/telemetry/common/telemetryService": {
+    "telemetry.antigravityCodeSnippet": "要管理 {0} 如何存储代码片段遥测数据，请访问你的 [IDE 账户设置]({1})。\n"
+  },
+  "vs/platform/theme/common/colors/antigravityCustomColors": {
+    "starkButtonBackground": "高对比按钮的背景颜色。",
+    "starkButtonForeground": "高对比按钮的前景颜色。",
+    "starkButtonHoverBackground": "高对比按钮悬停时的背景颜色。",
+    "listHoverBackgroundSubtle": "更柔和的列表悬停背景颜色。"
+  },
+  "vs/platform/theme/common/colors/antigravityDiffColors": {
+    "diffEditorInsertedLighter": "插入文本的较浅背景色。该颜色不能完全不透明，以免遮挡底层装饰。",
+    "diffEditorInsertedDarker": "插入文本的较深背景色。该颜色不能完全不透明，以免遮挡底层装饰。",
+    "diffEditorInsertedFallback": "插入文本的备用背景色。该颜色不能完全不透明，以免遮挡底层装饰。"
+  },
+  "vs/platform/update/electron-main/updateService.linux": {
+    "jetski_update_available_message": "Jetski 有可用更新",
+    "jetski_update_available_detail": "Jetski 有新版本可用。\n\n当前版本: {0}\n最新版本: {1}\n\n建议使用 go/jetski-linux-installer 进行更新。\n\n注意: 如果你已经更新但仍看到此提示，可能是旧的 Jetski 进程仍在运行，请使用 pkill jetski 结束它们。",
+    "linux_update_available_detail": "IDE 有新版本可用 ({0})。\n\n如果你最初通过系统包管理器（如 apt）安装，请通过标准系统更新流程获取新版本。\n\n如果你最初通过压缩包安装 Antigravity，请按下方说明手动下载新版压缩包。"
+  },
+  "vs/workbench/browser/parts/editor/editorGroupAntigravityWelcome": {
+    "OnboardingStepUnchecked": "表示尚未完成的引导步骤",
+    "OnboardingStepChecked": "表示已完成的引导步骤",
+    "watermark.chatWithCode": "与智能体协同编程",
+    "antigravityWelcome.recentWorkspaces": "工作区",
+    "antigravityWelcome.openFolder": "打开文件夹",
+    "antigravityWelcome.cloneRepository": "克隆仓库",
+    "antigravityWelcome.googleInternal.openFigWorkspace": "打开 Fig 工作区",
+    "antigravityWelcome.googleInternal.sshCloudtop": "连接到 Cloudtop",
+    "antigravityWelcome.generateProject": "生成项目",
+    "show more recents": "显示所有最近文件夹 {0}",
+    "showAll": "显示更多...",
+    "antigravityWelcome.googleExtensions": "Google 扩展",
+    "antigravityWelcome.googleDataCloud.cta": "下载",
+    "antigravityWelcome.installExtension.confirm": "是否安装 {0}？",
+    "antigravityWelcome.installExtension.detail": "为你的智能 IDE 带来完整的 Google Data Cloud 能力。",
+    "antigravityWelcome.installExtension.yes": "是，立即安装",
+    "antigravityWelcome.installExtension.cancel": "取消",
+    "antigravityWelcome.installExtension.installing": "正在安装 {0}...",
+    "antigravityWelcome.installExtension.success": "{0} 安装成功！",
+    "antigravityWelcome.installExtension.error": "安装 {0} 失败: {1}",
+    "antigravityWelcome.gcloudDetected": "检测到 Google Cloud SDK。安装 Google 扩展以增强你的工作流。",
+    "antigravityWelcome.installExtensions": "安装扩展",
+    "antigravityWelcome.remindLater": "稍后提醒"
+  },
+  "vs/workbench/browser/parts/globalCompositeBar": {
+    "antigravity profile": "配置文件"
+  },
+  "vs/workbench/contrib/antigravityAgentSidePanel/browser/agentWorkbenchServiceProvider.contribution": {
+    "explainAndFixProblem": "{0}: 解释并修复问题",
+    "sendPromptToAgentPanel": "{0}: 发送提示词到智能体面板"
+  },
+  "vs/workbench/contrib/antigravityCascade/browser/antigravityCascade.contribution": {
+    "openAgent": "切换智能体面板"
+  },
+  "vs/workbench/contrib/antigravityCustomization/browser/antigravityCustomization.contribution": {
+    "createWorkflow": "新建工作流",
+    "IDE": "{0}",
+    "createWorkflowDescription": "在当前工作区中创建新的工作流文件。",
+    "createGlobalWorkflow": "新建全局工作流",
+    "createGlobalWorkflowDescription": "创建新的全局工作流文件。",
+    "createRule": "新建规则",
+    "createRuleDescription": "创建新的规则文件。"
+  },
+  "vs/workbench/contrib/antigravityFeedback/browser/antigravityFeedback.contribution": {
+    "openDocs": "文档",
+    "reportIssue": "报告问题",
+    "AntigravityChangelog": "更新日志",
+    "AntigravityDiagnostics": "下载诊断信息"
+  },
+  "vs/workbench/contrib/antigravityMcpService/browser/antigravityMcp.contribution": {
+    "antigravityPluginPage": "{0} 插件页面",
+    "antigravityConfigurePluginsPage": "{0} 配置 MCP 页面",
+    "openConfigurePluginsPage": "{0}: 管理 MCP 服务器"
+  },
+  "vs/workbench/contrib/antigravityMcpService/common/mcpIcon": {
+    "mcpIconLabel": "在 Antigravity MCP 编辑器页面中使用的 MCP 图标。"
+  },
+  "vs/workbench/contrib/antigravityOnboarding/browser/antigravityOnboarding.contribution": {
+    "finishOnboarding": "完成新手引导以开始使用 IDE。",
+    "resetOnboarding": "重置新手引导",
+    "IDE": "{0}",
+    "resetOnboardingDescription": "再次显示欢迎屏幕。",
+    "resetPostOnboarding": "重置引导后设置",
+    "resetPostOnboardingDescription": "重置引导后状态。",
+    "resetManagerOnboarding": "重置管理器引导",
+    "resetManagerOnboardingDescription": "重置管理器引导状态。"
+  },
+  "vs/workbench/contrib/antigravityOnboarding/browser/welcome": {
+    "antigravityWelcome.getStarted": "开始使用",
+    "antigravityWelcome.title": "欢迎使用 {0}"
+  },
+  "vs/workbench/contrib/antigravityPlugins/browser/antigravityPlugins.contribution": {
+    "extension.invalid.name": "扩展“{0}”无法注册无效名称为“{1}”的插件。",
+    "extension.missing.path": "扩展“{0}”无法注册缺少路径的插件“{1}”。",
+    "extension.invalid.path": "扩展“{0}”的插件“{1}”路径解析到了扩展目录之外。",
+    "extension.not.directory": "扩展“{0}”的插件“{1}”路径不是一个目录。",
+    "extension.copy.failed": "从扩展“{1}”安装插件“{0}”失败: {2}"
+  },
+  "vs/workbench/contrib/antigravityPlugins/common/pluginsConfiguration": {
+    "antigravityPlugins.schema.description": "为 Antigravity 智能体提供插件。安装扩展时，插件会被复制到 ~/.gemini/<ideName>/plugins/。",
+    "antigravityPlugins.property.name": "插件的唯一标识符。在此扩展内必须唯一，存储时会自动加上扩展 ID 前缀。",
+    "antigravityPlugins.property.path": "插件文件夹在扩展内的相对路径。",
+    "antigravityPlugins.property.description": "（可选）插件功能的可读说明。",
+    "antigravityPlugins.schema.markdownDescription": "为 Antigravity 智能体提供插件。安装扩展时，每个插件目录都会被复制到 `~/.gemini/<ideName>/plugins/<extensionId>.<pluginName>/`。\n\n**期望的插件目录结构：**\n\n```\nplugins/my-plugin/\n  skills/             # 智能体技能\n    my-skill/\n      SKILL.md\n  mcp_config.json     # MCP 服务器定义（可选）\n```\n\n卸载扩展时，对应的插件目录会自动移除。"
+  },
+  "vs/workbench/contrib/antigravityRerenderAlerts/browser/antigravityRerenderAlerts.contribution": {
+    "toggleRerenderAlerts": "切换重渲染频率警告"
+  },
+  "vs/workbench/contrib/antigravitySidePanelFocus/browser/antigravitySidePanelFocus.contribution": {
+    "toggleChatFocus": "打开智能体对话"
+  },
+  "vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravitySettingsPage.contribution": {
+    "antigravitySettingsError": "打开 Antigravity 设置失败: {0}",
+    "openAntigravitySettingsWithId": "使用设置 ID 打开 {0} 设置页面",
+    "showBrowserAllowlist": "显示浏览器允许列表",
+    "openAntigravitySettings": "打开 {0} 用户设置",
+    "openIssueReporter": "打开问题报告器"
+  },
+  "vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravityStatusBarSettings.contribution": {
+    "antigravityTabSettings": "Antigravity Tab 设置",
+    "antigravityTabSettingsText": "Tab 设置",
+    "antigravityTabSettingsTooltip": "打开 Antigravity Tab 设置"
+  },
+  "vs/workbench/contrib/antigravityStatusBarSettings/browser/antigravityStatusBarSettingsPanel": {
+    "openQuickSettingsPanel": "快捷设置面板",
+    "IDE": "{0}",
+    "openQuickSettingsPanelDescription": "打开 {0} 快捷设置面板。"
+  },
+  "vs/workbench/contrib/antigravityStatusBarSettings/browser/tabs/keybindingTab": {
+    "reset all": "重置为默认快捷键",
+    "noKeybinding": "无快捷键"
+  },
+  "vs/workbench/contrib/extensions/browser/extensionsActions": {
+    "Antigravity for Web": "{0} 网页版"
+  },
+  "vs/workbench/contrib/issue/browser/baseIssueReporterService": {
+    "antigravityHandlesIssues": "{0} 在 GitHub 之外处理问题反馈。",
+    "antigravityHandlesIssuesDescription": "感谢你帮助我们改进 {0}！点击下方按钮即可打开 {0} 的问题与反馈报告器。"
+  },
+  "vs/workbench/contrib/jetskiArtifactsCustomEditor/browser/jetskiArtifactsCustomEditor.contribution": {
+    "jetskiArtifacts": "{0} 产物视图"
+  },
+  "vs/workbench/contrib/jetskiEasyReload/browser/jetskiEasyReload.contribution": {
+    "reloadWindow": "重新加载窗口",
+    "confirmReloadMessage": "确定要重新加载窗口吗？",
+    "reloadButton": "重新加载(&&R)"
+  },
+  "vs/workbench/contrib/jetskiReviewChangesCustomEditor/browser/jetskiReviewChangesEditor.contribution": {
+    "antigravityReviewChanges": "{0} 变更审查"
+  },
+  "vs/workbench/contrib/jetskiTrace/electron-browser/jetskiTrace.contribution": {
+    "antigravity.clearAndDisableTracing": "清除并禁用工作台追踪",
+    "antigravity.enableTracing": "（重新）启用工作台追踪"
+  },
+  "vs/workbench/contrib/logs/electron-browser/logs.contribution": {
+    "openAntigravityExtensionLogsFolder": "打开 {0} 扩展日志文件夹"
+  },
+  "vs/workbench/contrib/mcp/common/mcpConfiguration": {
+    "mcp.discovery.source.antigravity": "Antigravity",
+    "mcp.discovery.source.antigravity.config": "Antigravity 配置 (`~/.codeium/antigravity/mcp_config.json`)"
+  },
+  "vs/workbench/contrib/preferences/browser/preferences.contribution": {
+    "antigravitySettings": "Antigravity 设置",
+    "antigravitySettingsDescription": "打开 Antigravity 设置面板"
+  },
+  "vs/workbench/contrib/preferences/browser/preferencesWidgets": {
+    "antigravitySettings": "{0} 设置"
+  },
+  "vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted": {
+    "antigravityStart": "快捷键",
+    "showMoreAntigravityShortcuts": "显示更多...",
+    "antigravityOnboarding": "新手引导"
+  },
+  "vs/workbench/contrib/welcomeGettingStarted/common/gettingStartedContent": {
+    "antigravityStart.acceptCompletion.title": "接受自动补全",
+    "antigravityStart.acceptCompletion.description": "按 Tab 接受自动补全",
+    "antigravityStart.openAntigravityCommand.title": "触发命令",
+    "antigravityStart.openAntigravityCommand.description": "触发内联命令",
+    "antigravityStart.openChatView.title": "与智能体协同编程",
+    "antigravityStart.openChatView.description": "与智能体协同编程",
+    "antigravityStart.openDocumentation.title": "打开文档",
+    "antigravityStart.openDocumentation.description": "打开官方文档",
+    "antigravityStart.finishIDESetup.title": "完成 IDE 设置",
+    "antigravityStart.finishIDESetup.description": "完成 IDE 初始配置",
+    "antigravityStart.signInToAntigravity.title": "登录到 {0}",
+    "antigravityStart.SignInToAntigravity.description": "登录到 {0}"
+  },
+  "vs/workbench/contrib/workspace/browser/workspace.contribution": {
+    "useStrictModeRecommendation": "如果你想让智能体探索不受信任的工作区，建议在设置窗口中开启严格模式（Strict Mode）。详情请参阅[严格模式文档](https://antigravity.google/docs/strict-mode)。"
+  },
+  "vs/workbench/services/extensionManagement/common/extensionManagementService": {
+    "Antigravity for Web": "{0} 网页版"
+  }
+}
