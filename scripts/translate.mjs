@@ -31,7 +31,7 @@ if (!fs.existsSync(cfg.sourceDir)) {
 const dict = loadDictionary();
 console.log('Dictionary entries:', Object.keys(dict).length);
 
-const hasChinese = s => /[\u4e00-\u9fff]/.test(s);
+const hasChinese = s => /[\u2e80-\u9fff\uff00-\uffef]/.test(s);
 
 const escapeRaw = s => s
   .split('\\').join('\\\\')

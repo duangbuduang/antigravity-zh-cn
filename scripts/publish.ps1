@@ -1,26 +1,22 @@
+﻿# Antigravity zh-cn: publish this project to a PRIVATE git repository.
 #
-.SYNOPSIS
-  Create a PRIVATE GitHub repository for this project and push the current branch.
-
-.DESCRIPTION
-  The repository is created with private = true, so nothing becomes public.
-  The token is read from the environment variable GITHUB_TOKEN only, it never
-  appears in a command line argument or in the shell history of the process.
-
-.EXAMPLE
-  $env:GITHUB_TOKEN = 'ghp_xxx'
-  powershell -ExecutionPolicy Bypass -File scripts/publish.ps1
-#>
+# The repository is created with private = true, so nothing becomes public.
+# The token is read from the GITHUB_TOKEN environment variable only, it never
+# appears in a command line argument.
+#
+# Usage:
+#   $env:GITHUB_TOKEN = "<your token>"   # needs repo scope
+#   powershell -ExecutionPolicy Bypass -File scripts/publish.ps1
 param(
   [string]$RepoName = 'antigravity-zh-cn',
-  [string]$Description = 'Antigravity 桌面版简体中文汉化插件',
+  [string]$Description = 'Antigravity desktop app Simplified Chinese localization plugin',
   [switch]$SkipCreate
 )
 
 $ErrorActionPreference = 'Stop'
 $token = $env:GITHUB_TOKEN
 if (-not $token) {
-  throw '缺少 GITHUB_TOKEN 环境变量。先执行: $env:GITHUB_TOKEN = "<你的 token>"（需要 repo 权限）'
+  throw 'Missing GITHUB_TOKEN. Run: $env:GITHUB_TOKEN = "<your token>" (repo scope required)'
 }
 
 $root = Split-Path -Parent $PSScriptRoot
@@ -37,11 +33,10 @@ try {
     git init -b main | Out-Null
   }
   git add -A
-  git status --short | Out-Null
-  $dirty = git diff --cached --quiet
+  git diff --cached --quiet
   if ($LASTEXITCODE -ne 0) {
     git commit -m 'chore: update translation bundle' | Out-Null
-    Write-Host '已提交当前改动'
+    Write-Host 'Committed pending changes'
   }
 
   $login = (Invoke-RestMethod -Uri 'https://api.github.com/user' -Headers $headers).login
@@ -51,7 +46,7 @@ try {
   } catch { }
 
   if (-not $repo) {
-    if ($SkipCreate) { throw ("仓库 {0}/{1} 不存在，且指定了 -SkipCreate" -f $login, $RepoName) }
+    if ($SkipCreate) { throw ("Repository {0}/{1} does not exist and -SkipCreate was given" -f $login, $RepoName) }
     $payload = @{
       name        = $RepoName
       description = $Description
@@ -59,9 +54,9 @@ try {
       auto_init  = $false
     } | ConvertTo-Json
     $repo = Invoke-RestMethod -Method Post -Uri 'https://api.github.com/user/repos' -Headers $headers -Body $payload -ContentType 'application/json'
-    Write-Host ('已创建私有仓库: ' + $repo.html_url)
+    Write-Host ('Created private repository: ' + $repo.html_url)
   } else {
-    Write-Host ('使用已有仓库: ' + $repo.html_url)
+    Write-Host ('Using existing repository: ' + $repo.html_url)
   }
 
   $current = git remote get-url origin 2>$null
@@ -71,9 +66,9 @@ try {
   }
   git push -u origin main
   Write-Host ''
-  Write-Host '完成。在新电脑上：'
+  Write-Host 'Done. On another machine:'
   Write-Host ('  git clone ' + $repo.clone_url)
-  Write-Host '  cd ' + $RepoName
+  Write-Host ('  cd ' + $RepoName)
   Write-Host '  npm install'
   Write-Host '  node scripts/install.mjs'
 }

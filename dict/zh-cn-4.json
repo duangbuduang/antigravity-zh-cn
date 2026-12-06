@@ -8,7 +8,6 @@
   "Default terminal sandbox, which isn't available on this host.": "默认终端沙箱，在本机不可用。",
   "Choose which key sends a message in the chat composer.": "选择用于在对话中发送消息的按键。",
   "Queue": "排队",
-  "Enter": "回车",
   "Ctrl+Enter": "Ctrl+回车",
   "Voice mode": "语音模式",
   "Give Feedback": "提供反馈",

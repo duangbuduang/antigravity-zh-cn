@@ -1,7 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadConfig } from './lib.mjs';
-import { parseSource, buildParents, resolveMode, loadDictionary, propName, applyRuntimePatches } from './core.mjs';
+import {
+  parseSource, buildParents, resolveMode, loadDictionary, propName, applyRuntimePatches,
+  collectRuntimeComparedStrings, collectComparedLiterals, collectDisplayTranslatedStrings,
+  collectFunctionalStrings, REVIEWED_COMPARISONS
+} from './core.mjs';
 
 /*
  * Safety net for the translation.
@@ -41,8 +45,12 @@ if (start !== -1 && end !== -1) {
 const srcAst = parseSource(applyRuntimePatches(srcCode).code);
 const outAst = parseSource(outCode);
 const srcParents = buildParents(srcAst);
+const guarded = collectRuntimeComparedStrings(srcAst, srcParents);
+const srcFunctional = collectFunctionalStrings(srcAst, srcParents);
+const compared = collectComparedLiterals(srcAst, srcParents);
+const displayTranslated = collectDisplayTranslatedStrings(srcAst, srcParents, dict, srcFunctional);
 
-const HAS_CJK = /[\u4e00-\u9fff]/;
+const HAS_CJK = /[\u2e80-\u9fff\uff00-\uffef]/;
 
 function children(node) {
   const out = [];
@@ -89,6 +97,16 @@ function compareValue(s, o, where) {
     if (mode === 'functional') {
       problems.push('functional string translated at ' + where + ': ' + JSON.stringify(src.value) +
         ' -> ' + JSON.stringify(out.value));
+      return;
+    }
+    if (guarded.has(src)) {
+      problems.push('runtime compared string translated at ' + where + ' (' + guarded.get(src) + '): ' +
+        JSON.stringify(src.value) + ' -> ' + JSON.stringify(out.value));
+      return;
+    }
+    if (compared.has(src) && displayTranslated.has(src.value) && !REVIEWED_COMPARISONS.has(src.value)) {
+      problems.push('comparison operand translated at ' + where + ': ' + JSON.stringify(src.value) +
+        ' -> ' + JSON.stringify(out.value) + ' (add it to REVIEWED_COMPARISONS after reviewing it)');
       return;
     }
     if (!zh || out.value.trim() !== zh.trim()) {
@@ -189,6 +207,8 @@ console.log('  literals unchanged : ' + stats.unchanged + ' (functional: ' + sta
 console.log('  literals translated: ' + stats.translated);
 console.log('  navigation labels  : ' + stats.navLabels);
 console.log('  template texts     : ' + stats.templates);
+console.log('  runtime compares   : ' + guarded.size + ' guarded literals');
+console.log('  compared operands  : ' + compared.size + ' (' + displayTranslated.size + ' strings are shown to the user)');
 if (problems.length) {
   console.error('  PROBLEMS: ' + problems.length);
   for (const p of problems.slice(0, 40)) console.error('   - ' + p);

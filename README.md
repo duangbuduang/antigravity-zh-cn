@@ -57,6 +57,16 @@ Antigravity 的界面不是打包在 Electron 里，而是由语言服务器
 少数文案拿不到源码（服务端下发配置），走 **运行时补丁**（`core.mjs` 里的
 `RUNTIME_PATCHES`），例如设置页顶部的「知识工作 / 软件开发」两块卡片文案。
 
+运行时补丁有两种用途：
+
+| 用途 | 做法 | 例子 |
+| --- | --- | --- |
+| **保住功能键** | 把关键字面量在源码里拆开，运行时值不变 | `"Err"+"or"`（错误类型名）、`"docu"+"mentation"`（Monaco 标识符） |
+| **展示时才翻译** | 在渲染处套一层 `__AGY_ZH_T__()`，值本身不动 | 设置页分区标题、下拉框选项、开关组选项、配额与套餐文案 |
+
+第二种是这批改动的关键：像 `"Default"`、`"General"` 这种词，既是路由键又是界面文案，
+直接在源码里翻会把路由改坏；改成「渲染时再翻」，界面是中文、路由键还是英文，两边都不受影响。
+
 ## 改完必须过校验
 
 `scripts/verify.mjs` 会把「原版 UI 包」和「生成的汉化包」做一次 **AST 级逐节点比对**：
@@ -149,6 +159,7 @@ antigravity-zh-cn/
 │   ├── asar.mjs         # asar 读写（保持 unpacked 与 integrity 结构）
 │   ├── install.mjs      # 一键安装
 │   ├── install-plugin.mjs # 安装为 Antigravity 插件
+│   ├── package.ps1     # 打包发布 zip
 │   ├── selfheal.mjs     # 钩子自检与自愈
 │   ├── status.mjs       # 状态检查
 │   └── restore.mjs      # 还原官方原版
@@ -195,6 +206,15 @@ powershell -ExecutionPolicy Bypass -File scripts/publish.ps1
 git remote add origin <你的私有仓库地址>
 git push -u origin main
 ```
+
+## 打包发布
+
+```powershell
+node scripts/package.ps1
+```
+
+在 `dist/` 生成 `antigravity-zh-cn-v<版本>.zip`（源码 + 词典 + 脚本，不含 `node_modules`）。
+对方解压后 `npm install` 再 `node scripts/install.mjs` 即可。
 
 ## 还原
 
