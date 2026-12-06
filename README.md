@@ -189,6 +189,10 @@ node scripts/install-plugin.mjs
 agy plugin enable antigravity-zh-cn
 ```
 
+插件目录里必须带 `node_modules`（自愈钩子会在插件目录内跑 `translate.mjs` / `verify.mjs`，
+需要 `acorn` 解析器），所以**先 `npm install` 再装插件**；发布 zip 不含 `node_modules`，
+解压后同样要先 `npm install`。
+
 所有机器差异都靠环境变量推导：`%LOCALAPPDATA%`（APP 安装目录、原版/汉化 UI 包目录）、
 `%APPDATA%`（APP 用户数据），可在 `config.json` 里改，换机器不用改代码。
 

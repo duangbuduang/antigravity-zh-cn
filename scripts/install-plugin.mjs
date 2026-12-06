@@ -29,7 +29,10 @@ const INCLUDE = [
   'assets',
   'dict',
   'scripts',
-  'skills'
+  'skills',
+  // the self heal hook runs translate.mjs / verify.mjs inside the plugin
+  // directory, and those need the acorn parser - ship it along
+  'node_modules'
 ];
 
 const listFiles = (dir, base = '') => {
