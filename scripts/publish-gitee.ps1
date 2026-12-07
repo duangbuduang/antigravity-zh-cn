@@ -35,6 +35,10 @@ function Get-StoredCredential {
   } catch {
     $text = ''
   } finally {
+    # scrub the credential dump before removing it, the file holds the token
+    try {
+      if (Test-Path $tmpOut) { [System.IO.File]::WriteAllBytes($tmpOut, (New-Object byte[] 256)) }
+    } catch { }
     Remove-Item -LiteralPath $tmpIn, $tmpOut -Force -ErrorAction SilentlyContinue
   }
   foreach ($line in ($text -split [char]10)) {
@@ -119,8 +123,14 @@ if ($null -eq $existing) {
   Write-Host ('Using existing repository: ' + $existing.html_url)
 }
 
-# 2. point the remote at it
+# 2. commit whatever is pending, then point the remote at the repository
 Set-Location $root
+git add -A
+git diff --cached --quiet
+if ($LASTEXITCODE -ne 0) {
+  git commit -m 'chore: update translation bundle' | Out-Null
+  Write-Host 'Committed pending changes'
+}
 # run through cmd so a missing remote is not turned into a terminating error
 $current = ''
 $raw = cmd /c "git remote get-url origin 2>nul"
