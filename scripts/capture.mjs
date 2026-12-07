@@ -10,6 +10,9 @@ const cfg = loadConfig();
 const force = process.argv.includes('--force');
 const meta = readMeta(cfg);
 
+// marker written by translate.mjs into every generated bundle
+const ZH_MARKER = '__AGY_ZH_RUNTIME_START__';
+
 if (meta && !force) {
   console.log('Already captured:', meta.sourceDir, '(version ' + meta.appVersion + ')');
   console.log('Use --force to re-capture.');
@@ -46,7 +49,12 @@ async function main() {
   const indexRes = await get(port, '/index.html');
   const index = indexRes.body;
   ensureDir(cfg.sourceDir);
-  fs.writeFileSync(path.join(cfg.sourceDir, 'index.html'), index);
+  // The server injects its runtime config into the served index.html. The
+  // pristine source must not contain it, the server adds it again when it
+  // serves the bundle.
+  const indexText = index.toString('utf8')
+    .replace(/<script>window\.__APP_CONFIG__[\s\S]*?<\/script>\s*/g, '');
+  fs.writeFileSync(path.join(cfg.sourceDir, 'index.html'), indexText, 'utf8');
 
   const refs = [];
   const refRe = /(?:src|href)="([^"]+)"/g;
@@ -56,17 +64,34 @@ async function main() {
     if (!v.startsWith('data:') && !v.startsWith('http')) refs.push('/' + v.replace(/^\//, ''));
   }
 
-  const saved = [];
+  // fetch everything first, validate, and only then write to disk
+  const fetched = [];
   for (const p of refs) {
     const r = await get(port, p);
     if (r.body.equals(index)) {
       console.log('  skipped (server fallback):', p);
       continue;
     }
-    const name = p.replace(/^\//, '').replace(/[\\/]/g, '__');
-    fs.writeFileSync(path.join(cfg.sourceDir, name), r.body);
-    saved.push({ path: p, file: name, bytes: r.body.length });
-    console.log('  captured', p, r.body.length, 'bytes');
+    // The language server serves whatever bundle the app was started with.
+    // When the app already runs the translated bundle, capturing it would
+    // overwrite the pristine source with an already translated one.
+    if (r.body.includes(Buffer.from(ZH_MARKER, 'utf8'))) {
+      throw new Error(
+        'The running Antigravity already serves the translated bundle (' + p +
+        ' contains ' + ZH_MARKER + '). Capturing now would replace the pristine ' +
+        'source with a translated one. Restore the original first ' +
+        '(node scripts/restore.mjs), then start Antigravity again and capture.'
+      );
+    }
+    fetched.push({ path: p, body: r.body });
+  }
+
+  const saved = [];
+  for (const f of fetched) {
+    const name = f.path.replace(/^\//, '').replace(/[\\/]/g, '__');
+    fs.writeFileSync(path.join(cfg.sourceDir, name), f.body);
+    saved.push({ path: f.path, file: name, bytes: f.body.length });
+    console.log('  captured', f.path, f.body.length, 'bytes');
   }
 
   writeMeta(cfg, {
