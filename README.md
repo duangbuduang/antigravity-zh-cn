@@ -229,8 +229,8 @@ https://gitee.com/duangbuduang/antigravity-zh-cn.git
 重新发布（或发布到别的账号）：
 
 ```powershell
+powershell -ExecutionPolicy Bypass -File scripts/publish-gitee.ps1 -Public  # 公开仓（本项目当前状态）
 powershell -ExecutionPolicy Bypass -File scripts/publish-gitee.ps1          # 私有仓
-powershell -ExecutionPolicy Bypass -File scripts/publish-gitee.ps1 -Public  # 公开仓
 ```
 
 令牌来源二选一：
@@ -256,7 +256,7 @@ GitHub 用 `github` remote、Gitee 用 `origin`，两个远程互不覆盖。
 ### 手动推送到任意已有仓库
 
 ```powershell
-git remote add origin <你的私有仓库地址>
+git remote add origin <你的仓库地址>
 git push -u origin main
 ```
 
