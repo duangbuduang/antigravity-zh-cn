@@ -9,7 +9,7 @@
 > 可以直接装进 Antigravity 使用，也可以当普通开源项目用。
 >
 > **开源地址**：<https://github.com/duangbuduang/antigravity-zh-cn>（GitHub · 公开）
-> · <https://gitee.com/duangbuduang/antigravity-zh-cn>（Gitee · 私有镜像）
+> · <https://gitee.com/duangbuduang/antigravity-zh-cn>（Gitee · 公开镜像）
 
 ---
 
@@ -203,12 +203,12 @@ agy plugin enable antigravity-zh-cn
 
 ## 开源仓库地址
 
-本项目已在 **GitHub 公开开源**，Gitee 另存一份私有镜像：
+本项目已公开开源，GitHub 与 Gitee 上都是可直接克隆的公开仓库：
 
 | 平台 | 地址 | 可见性 |
 | --- | --- | --- |
 | GitHub | <https://github.com/duangbuduang/antigravity-zh-cn> | 公开 |
-| Gitee | <https://gitee.com/duangbuduang/antigravity-zh-cn> | 私有 |
+| Gitee | <https://gitee.com/duangbuduang/antigravity-zh-cn> | 公开 |
 
 克隆：
 
@@ -218,9 +218,9 @@ git clone https://github.com/duangbuduang/antigravity-zh-cn.git
 
 ### 重新发布
 
-#### Gitee（私有镜像）
+#### Gitee（公开仓库）
 
-Gitee 上的副本：
+重新发布到 Gitee：
 
 ```
 https://gitee.com/duangbuduang/antigravity-zh-cn.git
@@ -229,7 +229,8 @@ https://gitee.com/duangbuduang/antigravity-zh-cn.git
 重新发布（或发布到别的账号）：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File scripts/publish-gitee.ps1
+powershell -ExecutionPolicy Bypass -File scripts/publish-gitee.ps1          # 私有仓
+powershell -ExecutionPolicy Bypass -File scripts/publish-gitee.ps1 -Public  # 公开仓
 ```
 
 令牌来源二选一：
@@ -238,7 +239,7 @@ powershell -ExecutionPolicy Bypass -File scripts/publish-gitee.ps1
 2. **本机已经存好的 Gitee 凭据**（Windows 凭据管理器 / 任意 git credential helper）——
    脚本会自动取用，这一台机器上属于这种情况，所以直接跑就行。
 
-脚本会用 Gitee API 建一个 **private** 仓库（`public=0`），提交当前目录并推送，
+脚本会用 Gitee API 建仓（默认 private，加 `-Public` 建公开仓），提交当前目录并推送，
 最后打印克隆地址。令牌不进命令行，也不写进 remote url。
 
 #### GitHub（公开仓库）

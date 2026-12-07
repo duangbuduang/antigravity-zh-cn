@@ -1,6 +1,7 @@
-﻿# Antigravity zh-cn: publish this project to a PRIVATE Gitee repository.
+﻿# Antigravity zh-cn: publish this project to Gitee.
 #
-# The repository is created as private (public = 0), so nothing becomes public.
+# The repository is created as private by default. Pass -Public to create or
+# switch it to a public repository.
 #
 # The token is resolved in this order:
 #   1. $env:GITEE_TOKEN
@@ -12,10 +13,12 @@
 #
 # Usage:
 #   powershell -ExecutionPolicy Bypass -File scripts/publish-gitee.ps1
+#   powershell -ExecutionPolicy Bypass -File scripts/publish-gitee.ps1 -Public
 param(
   [string]$RepoName = 'antigravity-zh-cn',
   [string]$Description = 'Antigravity 桌面版简体中文汉化插件',
   [string]$Owner = '',
+  [switch]$Public,
   [switch]$SkipCreate
 )
 $ErrorActionPreference = 'Stop'
@@ -84,6 +87,8 @@ function Invoke-GiteeApi {
 }
 
 Write-Host ('Token source: ' + $tokenSource)
+$wantPublic = $Public.IsPresent
+Write-Host ('Target visibility: ' + $(if ($wantPublic) { 'public' } else { 'private' }))
 
 # resolve the owner from the token, fall back to the git identity
 if (-not $Owner) {
@@ -99,7 +104,7 @@ if (-not $Owner) { throw 'Cannot determine the Gitee owner, pass -Owner <your-gi
 
 $cloneUrl = 'https://gitee.com/' + $Owner + '/' + $RepoName + '.git'
 
-# 1. create the private repository (idempotent)
+# 1. create the repository (idempotent)
 $existing = $null
 try {
   $existing = Invoke-GiteeApi -Method Get -Uri ($api + '/repos/' + $Owner + '/' + $RepoName)
@@ -112,15 +117,23 @@ if ($null -eq $existing) {
   $body = @{
     name = $RepoName
     description = $Description
-    private = $true
-    public = 0
+    private = (-not $wantPublic)
+    public = $(if ($wantPublic) { 1 } else { 0 })
     auto_init = $false
     default_branch = 'main'
   }
   $repo = Invoke-GiteeApi -Method Post -Uri ($api + '/user/repos') -Body $body
-  Write-Host ('Created private repository: ' + $repo.html_url)
+  Write-Host ('Created repository: ' + $repo.html_url + ' (private=' + $repo.private + ')')
 } else {
-  Write-Host ('Using existing repository: ' + $existing.html_url)
+  Write-Host ('Using existing repository: ' + $existing.html_url + ' (private=' + $existing.private + ')')
+  # keep the visibility in sync with the switch
+  if ($wantPublic -and $existing.private) {
+    $patched = Invoke-GiteeApi -Method Patch -Uri ($api + '/repos/' + $Owner + '/' + $RepoName) -Body @{ private = $false; public = 1 }
+    Write-Host ('Switched repository to public: ' + $patched.html_url)
+  } elseif ((-not $wantPublic) -and (-not $existing.private)) {
+    $patched = Invoke-GiteeApi -Method Patch -Uri ($api + '/repos/' + $Owner + '/' + $RepoName) -Body @{ private = $true; public = 0 }
+    Write-Host ('Switched repository to private: ' + $patched.html_url)
+  }
 }
 
 # 2. commit whatever is pending, then point the remote at the repository
