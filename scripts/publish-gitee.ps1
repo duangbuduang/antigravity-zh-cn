@@ -1,31 +1,60 @@
 ﻿# Antigravity zh-cn: publish this project to a PRIVATE Gitee repository.
 #
 # The repository is created as private (public = 0), so nothing becomes public.
-# The token is read from the GITEE_TOKEN environment variable only. It never
-# appears in a command line argument and it is never written into the git
-# remote url: the push uses a temporary askpass helper instead.
 #
-# Token: https://gitee.com/profile/personal_access_tokens  (scope: projects)
+# The token is resolved in this order:
+#   1. $env:GITEE_TOKEN
+#   2. the credential already stored for gitee.com (Windows Credential Manager
+#      or any configured git credential helper)
+#
+# A token given through the environment never appears in a command line
+# argument and is never written into the git remote url.
 #
 # Usage:
-#   $env:GITEE_TOKEN = "<your token>"
 #   powershell -ExecutionPolicy Bypass -File scripts/publish-gitee.ps1
 param(
   [string]$RepoName = 'antigravity-zh-cn',
-  [string]$Description = 'Antigravity desktop app Simplified Chinese localization plugin',
+  [string]$Description = 'Antigravity 桌面版简体中文汉化插件',
   [string]$Owner = '',
   [switch]$SkipCreate
 )
 $ErrorActionPreference = 'Stop'
 
-$token = $env:GITEE_TOKEN
-if (-not $token) {
-  throw 'Missing GITEE_TOKEN. Create one at https://gitee.com/profile/personal_access_tokens (scope: projects), then run: $env:GITEE_TOKEN = "<your token>"'
+$root = Split-Path -Parent $PSScriptRoot
+$api = 'https://gitee.com/api/v5'
+
+function Get-StoredCredential {
+  # ask the configured git credential helper for the gitee.com credentials
+  $tmpIn = [System.IO.Path]::GetTempFileName()
+  $tmpOut = [System.IO.Path]::GetTempFileName()
+  $text = ''
+  try {
+    [System.IO.File]::WriteAllText($tmpIn, "protocol=https" + [char]10 + "host=gitee.com" + [char]10 + [char]10)
+    cmd /c "git credential fill < ""$tmpIn"" > ""$tmpOut"" 2>nul"
+    $text = [System.IO.File]::ReadAllText($tmpOut)
+  } catch {
+    $text = ''
+  } finally {
+    Remove-Item -LiteralPath $tmpIn, $tmpOut -Force -ErrorAction SilentlyContinue
+  }
+  foreach ($line in ($text -split [char]10)) {
+    $line = $line.Trim()
+    if ($line -like 'password=*') { return $line.Substring(9) }
+  }
+  return $null
 }
 
-$root = Split-Path -Parent $PSScriptRoot
+$token = $env:GITEE_TOKEN
+$tokenSource = 'env'
+if (-not $token) {
+  $token = Get-StoredCredential
+  $tokenSource = 'credential-helper'
+}
+if (-not $token) {
+  throw 'No Gitee token found. Set $env:GITEE_TOKEN, or store a Gitee personal access token once with: git push https://gitee.com/<you>/<repo>.git'
+}
+
 $headers = @{ Authorization = 'Bearer ' + $token; 'User-Agent' = 'antigravity-zh-cn' }
-$api = 'https://gitee.com/api/v5'
 
 function Invoke-GiteeApi {
   param([string]$Method, [string]$Uri, $Body)
@@ -50,13 +79,16 @@ function Invoke-GiteeApi {
   }
 }
 
+Write-Host ('Token source: ' + $tokenSource)
+
 # resolve the owner from the token, fall back to the git identity
 if (-not $Owner) {
   try {
     $me = Invoke-GiteeApi -Method Get -Uri ($api + '/user')
     $Owner = $me.login
   } catch {
-    $Owner = (git -C $root config user.name)
+    $raw = cmd /c "git -C ""$root"" config user.name"
+    if ($raw) { $Owner = ($raw | Out-String).Trim() }
   }
 }
 if (-not $Owner) { throw 'Cannot determine the Gitee owner, pass -Owner <your-gitee-username>' }
@@ -89,31 +121,40 @@ if ($null -eq $existing) {
 
 # 2. point the remote at it
 Set-Location $root
-$current = git remote get-url origin 2>$null
-if ($LASTEXITCODE -eq 0 -and $current) {
+# run through cmd so a missing remote is not turned into a terminating error
+$current = ''
+$raw = cmd /c "git remote get-url origin 2>nul"
+if ($raw) { $current = ($raw | Out-String).Trim() }
+if ($current) {
   git remote set-url origin $cloneUrl
 } else {
   git remote add origin $cloneUrl
 }
 
-# 3. push, keeping the token out of the remote url
+# 3. push. When the token came from the environment only, feed it through a
+#    temporary askpass helper so it never lands in the remote url. When it
+#    came from the credential helper, git picks the stored credential itself.
 $askpass = $null
-$askpass = Join-Path ([System.IO.Path]::GetTempPath()) ('gitee-askpass-' + [guid]::NewGuid().ToString('N') + '.cmd')
-Set-Content -LiteralPath $askpass -Encoding ASCII -Value @(
-  '@echo off',
-  'echo %* | findstr /i "username" >nul && echo %GITEE_ASKPASS_USER% || echo %GITEE_ASKPASS_TOKEN%'
-)
-$env:GIT_ASKPASS = $askpass
-$env:GIT_TERMINAL_PROMPT = '0'
-$env:GITEE_ASKPASS_USER = $Owner
-$env:GITEE_ASKPASS_TOKEN = $token
+if ($tokenSource -eq 'env') {
+  $askpass = Join-Path ([System.IO.Path]::GetTempPath()) ('gitee-askpass-' + [guid]::NewGuid().ToString('N') + '.cmd')
+  Set-Content -LiteralPath $askpass -Encoding ASCII -Value @(
+    '@echo off',
+    'echo %* | findstr /i "username" >nul && echo %GITEE_ASKPASS_USER% || echo %GITEE_ASKPASS_TOKEN%'
+  )
+  $env:GIT_ASKPASS = $askpass
+  $env:GIT_TERMINAL_PROMPT = '0'
+  $env:GITEE_ASKPASS_USER = $Owner
+  $env:GITEE_ASKPASS_TOKEN = $token
+}
 try {
   git push -u origin main
   if ($LASTEXITCODE -ne 0) { throw 'git push failed' }
 } finally {
-  Remove-Item -LiteralPath $askpass -Force -ErrorAction SilentlyContinue
-  $env:GIT_ASKPASS = $null
-  $env:GITEE_ASKPASS_TOKEN = $null
+  if ($askpass) {
+    Remove-Item -LiteralPath $askpass -Force -ErrorAction SilentlyContinue
+    $env:GIT_ASKPASS = $null
+    $env:GITEE_ASKPASS_TOKEN = $null
+  }
 }
 
 Write-Host ''

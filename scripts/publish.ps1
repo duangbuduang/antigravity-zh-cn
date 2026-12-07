@@ -59,7 +59,10 @@ try {
     Write-Host ('Using existing repository: ' + $repo.html_url)
   }
 
-  $current = git remote get-url origin 2>$null
+  # run through cmd so a missing remote is not turned into a terminating error
+  $current = ''
+  $raw = cmd /c "git remote get-url origin 2>nul"
+  if ($raw) { $current = ($raw | Out-String).Trim() }
   if ($current -ne $repo.clone_url) {
     if ($current) { git remote remove origin }
     git remote add origin $repo.clone_url
