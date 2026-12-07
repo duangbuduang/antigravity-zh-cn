@@ -200,14 +200,26 @@ agy plugin enable antigravity-zh-cn
 
 ### Gitee（私有仓库）
 
+本仓库当前发布在 **Gitee 私有仓库**：
+
+```
+https://gitee.com/duangbuduang/antigravity-zh-cn.git
+```
+
+重新发布（或发布到别的账号）：
+
 ```powershell
-$env:GITEE_TOKEN = "<你的私人令牌>"   # 需要 projects 权限
 powershell -ExecutionPolicy Bypass -File scripts/publish-gitee.ps1
 ```
 
-令牌在 <https://gitee.com/profile/personal_access_tokens> 创建。脚本会用 Gitee API
-建一个 **private** 仓库（`public=0`），提交当前目录并推送，最后打印克隆地址。
-令牌只从环境变量读，不进命令行，也不写进 remote url（推送用临时 askpass 助手）。
+令牌来源二选一：
+
+1. `$env:GITEE_TOKEN`（在 <https://gitee.com/profile/personal_access_tokens> 创建，需要 `projects` 权限）；
+2. **本机已经存好的 Gitee 凭据**（Windows 凭据管理器 / 任意 git credential helper）——
+   脚本会自动取用，这一台机器上属于这种情况，所以直接跑就行。
+
+脚本会用 Gitee API 建一个 **private** 仓库（`public=0`），提交当前目录并推送，
+最后打印克隆地址。令牌不进命令行，也不写进 remote url。
 
 ### GitHub（私有仓库）
 
