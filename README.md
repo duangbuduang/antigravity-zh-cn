@@ -198,13 +198,25 @@ agy plugin enable antigravity-zh-cn
 
 ## 放到自己的 Git 仓库（保持私有）
 
+### Gitee（私有仓库）
+
+```powershell
+$env:GITEE_TOKEN = "<你的私人令牌>"   # 需要 projects 权限
+powershell -ExecutionPolicy Bypass -File scripts/publish-gitee.ps1
+```
+
+令牌在 <https://gitee.com/profile/personal_access_tokens> 创建。脚本会用 Gitee API
+建一个 **private** 仓库（`public=0`），提交当前目录并推送，最后打印克隆地址。
+令牌只从环境变量读，不进命令行，也不写进 remote url（推送用临时 askpass 助手）。
+
+### GitHub（私有仓库）
+
 ```powershell
 $env:GITHUB_TOKEN = "<你的 token>"     # 需要 repo 权限
 powershell -ExecutionPolicy Bypass -File scripts/publish.ps1
 ```
 
-脚本会用 GitHub API 建一个 **private** 仓库（不会公开），提交当前目录并推送，
-最后打印克隆地址。不想用 token，也可以自己来：
+### 手动推送到任意已有仓库
 
 ```powershell
 git remote add origin <你的私有仓库地址>
