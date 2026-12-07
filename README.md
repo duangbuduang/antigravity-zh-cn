@@ -1,10 +1,15 @@
 # antigravity-zh-cn
 
+![Antigravity 中文汉化封面](assets/banner.jpg)
+
 **Antigravity 桌面版简体中文汉化插件** —— 给 Antigravity（反重力）桌面 APP 换上中文界面：
 翻译官方 Web UI 包、把原生菜单切成中文、词条可随时增补、**改完自动做结构级校验**、一键可还原。
 
 > 同时也是一个标准的 **Antigravity 插件**（`plugin.json` + `hooks.json` + `skills/`），
 > 可以直接装进 Antigravity 使用，也可以当普通开源项目用。
+>
+> **开源地址**：<https://github.com/duangbuduang/antigravity-zh-cn>（GitHub · 公开）
+> · <https://gitee.com/duangbuduang/antigravity-zh-cn>（Gitee · 私有镜像）
 
 ---
 
@@ -164,7 +169,7 @@ antigravity-zh-cn/
 │   ├── status.mjs       # 状态检查
 │   └── restore.mjs      # 还原官方原版
 ├── dict/                # 词典
-├── assets/              # 插件图标（运行时翻译脚本仅作实验保留）
+├── assets/              # 插件图标 + README 封面 banner
 ├── extracted/           # 抽取结果（不入库）
 └── backups/             # 原版备份（不入库）
 ```
@@ -175,7 +180,7 @@ antigravity-zh-cn/
 新电脑上从零生成即可：
 
 ```powershell
-git clone <仓库地址>
+git clone https://github.com/duangbuduang/antigravity-zh-cn.git
 cd antigravity-zh-cn
 npm install                 # 只有一个开发依赖：acorn
 node scripts/install.mjs    # 抓取原版 UI 包 -> 翻译 -> 校验 -> 打补丁
@@ -196,11 +201,26 @@ agy plugin enable antigravity-zh-cn
 所有机器差异都靠环境变量推导：`%LOCALAPPDATA%`（APP 安装目录、原版/汉化 UI 包目录）、
 `%APPDATA%`（APP 用户数据），可在 `config.json` 里改，换机器不用改代码。
 
-## 放到自己的 Git 仓库（保持私有）
+## 开源仓库地址
 
-### Gitee（私有仓库）
+本项目已在 **GitHub 公开开源**，Gitee 另存一份私有镜像：
 
-本仓库当前发布在 **Gitee 私有仓库**：
+| 平台 | 地址 | 可见性 |
+| --- | --- | --- |
+| GitHub | <https://github.com/duangbuduang/antigravity-zh-cn> | 公开 |
+| Gitee | <https://gitee.com/duangbuduang/antigravity-zh-cn> | 私有 |
+
+克隆：
+
+```powershell
+git clone https://github.com/duangbuduang/antigravity-zh-cn.git
+```
+
+### 重新发布
+
+#### Gitee（私有镜像）
+
+Gitee 上的副本：
 
 ```
 https://gitee.com/duangbuduang/antigravity-zh-cn.git
@@ -221,12 +241,16 @@ powershell -ExecutionPolicy Bypass -File scripts/publish-gitee.ps1
 脚本会用 Gitee API 建一个 **private** 仓库（`public=0`），提交当前目录并推送，
 最后打印克隆地址。令牌不进命令行，也不写进 remote url。
 
-### GitHub（私有仓库）
+#### GitHub（公开仓库）
 
 ```powershell
 $env:GITHUB_TOKEN = "<你的 token>"     # 需要 repo 权限
-powershell -ExecutionPolicy Bypass -File scripts/publish.ps1
+powershell -ExecutionPolicy Bypass -File scripts/publish.ps1 -Public
 ```
+
+`publish.ps1` 用 GitHub API 建仓（加 `-Public` 建公开仓，不加则建私有仓），再推送当前分支。
+推送凭据走**临时 askpass 助手**：令牌只进环境变量，不进命令行，也不写进 remote url。
+GitHub 用 `github` remote、Gitee 用 `origin`，两个远程互不覆盖。
 
 ### 手动推送到任意已有仓库
 
